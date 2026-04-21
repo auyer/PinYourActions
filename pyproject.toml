@@ -1,0 +1,27 @@
+[project]
+authors = [
+	{name = "Rafael Passos", email = "dev@rcpassos.me"}
+]
+name = "scripts"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "requests>=2.33.0",
+    "rich>=14.3.3",
+]
+
+[project.scripts]
+pin-actions = "pin_actions:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# pin_actions.py lives alongside pyproject.toml (flat layout).
+# Hatchling auto-detects packages named after the project ("scripts"),
+# so we must explicitly tell it to include pin_actions.py.
+[tool.hatch.build.targets.wheel]
+include = ["pin_actions.py"]
+
+
