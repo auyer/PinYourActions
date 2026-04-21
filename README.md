@@ -33,12 +33,29 @@ export GITHUB_TOKEN=ghp_xxxxxxxxxxxx
 
 ## Execution modes
 
-| Mode | Devbox command | Direct command | What it does |
-|---|---|---|---|
-| **Apply (series)** | `devbox run pin_actions` | `uv run  pin-actions` | Pins each action to the latest SHA within the same major series. Modifies files. |
-| **Check (series)** | `devbox run pin_actions_check` | `uv run  pin-actions --check` | Reports what would be changed, **without modifying files**. Returns exit 1 if there are pending updates — useful as a CI gate. |
-| **Apply (global)** | `devbox run pin_actions_latest` | `uv run  pin-actions --update-latest` | Pins each action to the latest SHA **globally**, crossing major versions (e.g., `@v5` → SHA of `v7.0.1`). Modifies files. |
-| **Check (global)** | `devbox run pin_actions_latest_check` | `uv run  pin-actions --check --update-latest` | Reports what would be changed by the global mode, **without modifying files**. Returns exit 1 if there are pending updates. |
+### Using Devbox
+
+If you have [Devbox](https://www.jetify.com/devbox) installed, you can use the predefined scripts:
+
+```bash
+devbox run pin_actions          # Apply (series)
+devbox run pin_actions_check    # Check (series)
+devbox run pin_actions_latest   # Apply (global)
+devbox run pin_actions_latest_check  # Check (global)
+```
+
+Devbox automatically provides Python 3.14 and `uv` in an isolated development environment.
+
+### Using uv directly
+
+If you prefer to run directly with `uv`:
+
+| Mode | Command | What it does |
+|---|---|---|
+| **Apply (series)** | `uv run pin-actions` | Pins each action to the latest SHA within the same major series. Modifies files. |
+| **Check (series)** | `uv run pin-actions --check` | Reports what would be changed, **without modifying files**. Returns exit 1 if there are pending updates — useful as a CI gate. |
+| **Apply (global)** | `uv run pin-actions --update-latest` | Pins each action to the latest SHA **globally**, crossing major versions (e.g., `@v5` → SHA of `v7.0.1`). Modifies files. |
+| **Check (global)** | `uv run pin-actions --check --update-latest` | Reports what would be changed by the global mode, **without modifying files**. Returns exit 1 if there are pending updates. |
 
 ## Output examples
 
@@ -85,7 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.2
       - uses: astral-sh/setup-uv@f0ec1fc3b38f5e7cd731bb6ce540c5af426746c0 #v6.1.0
-      - run: uv run  pin-actions --check
+      - run: uv run pin-actions --check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```

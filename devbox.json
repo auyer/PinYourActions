@@ -1,0 +1,26 @@
+{
+	"$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.0/.schema/devbox.schema.json",
+	"packages": [
+		"python@3.14",
+		"uv@latest"
+	],
+	"shell": {
+		"init_hook": [
+			"echo 'Welcome to devbox!' > /dev/null"
+		],
+		"scripts": {
+			"pin_actions": [
+				"uv run --project . pin-actions"
+			],
+			"pin_actions_check": [
+				"uv run --project . pin-actions --check"
+			],
+			"pin_actions_latest": [
+				"uv run --project . pin-actions --update-latest"
+			],
+			"pin_actions_latest_check": [
+				"uv run --project . pin-actions --check --update-latest"
+			]
+		}
+	}
+}
